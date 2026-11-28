@@ -1,6 +1,10 @@
 {% extends "pages/base.html" %}
 
 {% block content %}
-    <h1>Gabriel Otieno</h1>
-    <p>BSc Information Technology student learning Python and Django.</p>
+    <section class="hero">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Gabriel Otieno</h1>
+        <p class="intro">A BSc Information Technology student learning Python and Django, and building useful things for the web.</p>
+        <a class="button" href="{% url 'projects' %}">Explore my projects</a>
+    </section>
 {% endblock %}
