@@ -38,3 +38,7 @@ Log in at <http://127.0.0.1:8000/admin/> to add and manage projects. The `Projec
 ## Editing projects
 
 Project cards are loaded from the database and managed in Django admin.
+
+## PythonAnywhere
+
+Set `SECRET_KEY`, `DEBUG=False`, and `ALLOWED_HOSTS` to your actual PythonAnywhere domain in the WSGI configuration before the Django application loads. Run `python manage.py collectstatic`, then map `/static/` to the project's `staticfiles` directory in the PythonAnywhere Web tab.
