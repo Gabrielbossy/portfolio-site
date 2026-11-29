@@ -8,14 +8,31 @@
         <h1>Projects</h1>
         <p class="section-intro">A few projects from my learning and development journey.</p>
         <div class="project-grid">
-            <article class="project-card">
-                <h2>Portfolio Website</h2>
-                <p>A personal portfolio built with Django to share my background and projects.</p>
-            </article>
-            <article class="project-card">
-                <h2>StudySync</h2>
-                <p>A study-focused project that I am developing as part of my learning journey.</p>
-            </article>
+            {% for project in projects %}
+                <article class="project-card">
+                    {% if project.image %}
+                        <img class="project-image" src="{{ project.image.url }}" alt="{{ project.title }} preview">
+                    {% endif %}
+                    {% if project.featured %}
+                        <p class="project-featured">Featured</p>
+                    {% endif %}
+                    <h2>{{ project.title }}</h2>
+                    <p>{{ project.description }}</p>
+                    <p class="project-tech"><strong>Tech stack:</strong> {{ project.tech_stack }}</p>
+                    {% if project.github_url or project.live_url %}
+                        <div class="project-actions">
+                            {% if project.github_url %}
+                                <a class="button button-secondary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            {% endif %}
+                            {% if project.live_url %}
+                                <a class="button" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live demo</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>No projects have been added yet.</p>
+            {% endfor %}
         </div>
     </section>
 {% endblock %}

@@ -3,15 +3,39 @@
 {% block title %}About | Gabriel Otieno{% endblock %}
 
 {% block content %}
-    <section class="content-section">
-        <p class="eyebrow">A little about me</p>
-        <h1>About Me</h1>
-        <p>I am a third-year BSc Information Technology student at Taita Taveta University.</p>
-        <h2>Skills</h2>
-        <ul class="skills-list">
-            <li>Python</li>
-            <li>Django</li>
-            <li>Git and GitHub</li>
-        </ul>
+    <section class="about-layout">
+        <div class="about-copy">
+            <p class="eyebrow">A little about me</p>
+            <h1>About Me</h1>
+            <p class="intro">I am a third-year Information Technology student at Taita Taveta University, interested in building useful things for the web.</p>
+
+            <section class="about-section">
+                <h2>Skills</h2>
+                <ul class="skill-tags">
+                    <li>Python</li>
+                    <li>Django</li>
+                    <li>Git and GitHub</li>
+                    <li>HTML and CSS</li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h2>Education</h2>
+                <p>BSc Information Technology<br>Taita Taveta University</p>
+            </section>
+
+            <section class="about-section">
+                <h2>Currently Learning</h2>
+                <p>Python, Django, and building web applications.</p>
+            </section>
+
+            <div class="about-actions">
+                <a class="button" href="{% url 'projects' %}">View my projects</a>
+                <a class="button button-secondary" href="{% url 'contact' %}">Contact me</a>
+            </div>
+        </div>
+        <div class="profile-placeholder" role="img" aria-label="Profile photo placeholder">
+            <span>Profile photo</span>
+        </div>
     </section>
 {% endblock %}

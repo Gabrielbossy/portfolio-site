@@ -25,12 +25,16 @@ Install the project packages, prepare the database, and start the development se
 
 ```powershell
 python -m pip install -r requirements.txt
+python manage.py makemigrations pages
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
 Visit <http://127.0.0.1:8000/> in your browser. Stop the server with `Ctrl+C`.
 
+Log in at <http://127.0.0.1:8000/admin/> to add and manage projects. The `Project` form includes title, description, tech stack, optional links and image, creation time, and a featured checkbox.
+
 ## Editing projects
 
-Project cards are written in `pages/templates/pages/projects.html`. Edit a card's heading and description there, or copy a card to add another project.
+Project cards are loaded from the database and managed in Django admin.
