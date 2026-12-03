@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
+
+from .forms import ContactMessageForm
 from .models import Project
 
 def home(request):
@@ -12,4 +15,13 @@ def projects(request):
     return render(request, "pages/projects.html", {"projects": projects})
 
 def contact(request):
-    return render(request, "pages/contact.html")
+    if request.method == "POST":
+        form = ContactMessageForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Thanks for your message. I'll be in touch soon.")
+            return redirect("contact")
+    else:
+        form = ContactMessageForm()
+
+    return render(request, "pages/contact.html", {"form": form})

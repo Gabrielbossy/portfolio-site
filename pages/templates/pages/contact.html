@@ -4,9 +4,37 @@
 
 {% block content %}
     <section class="content-section contact-section">
+        {% if messages %}
+            <div class="form-messages" role="status">
+                {% for message in messages %}
+                    <p class="success-message">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
         <p class="eyebrow">Let's connect</p>
         <h1>Contact</h1>
         <p class="section-intro">Have a question or want to connect? You can reach me here:</p>
+        <form class="contact-form" method="post">
+            {% csrf_token %}
+            {{ form.honeypot }}
+            {% for field in form.visible_fields %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+                <div class="field-errors">
+                    {% for error in form.non_field_errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <button class="button" type="submit">Send message</button>
+        </form>
         <div class="contact-links">
             <a class="contact-card" href="mailto:gabrielotich@gmail.com">
                 <span>Email</span>
